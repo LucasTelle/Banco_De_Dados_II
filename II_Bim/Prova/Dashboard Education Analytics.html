@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dashboard Education Analytics</title>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--tx:#0f2744;--mu:#5b6b80;--bd:#dbe4ef;--hd:#0b3a6e;--a:#1f6fd1;--g:#2e9e4f;--r:#d64545;--o:#e8a317;--gr:#8795a8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1621;--card:#162231;--tx:#e6edf6;--mu:#9fb0c4;--bd:#26364a;--hd:#0a2a50;--a:#5aa2ff;--g:#4cc674;--r:#ff7b7b;--o:#f2c14e;--gr:#7d8da1;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1621;--card:#162231;--tx:#e6edf6;--mu:#9fb0c4;--bd:#26364a;--hd:#0a2a50;--a:#5aa2ff;--g:#4cc674;--r:#ff7b7b;--o:#f2c14e;--gr:#7d8da1;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.4}
+header{background:var(--hd);color:#fff;padding:22px 20px}
+header h1{margin:0 0 4px;font-size:1.5rem}header p{margin:0;opacity:.85;font-size:.92rem;max-width:900px}
+main{max-width:1100px;margin:0 auto;padding:18px 16px 32px}
+h2{font-size:1rem;margin:22px 0 10px;color:var(--mu);text-transform:uppercase;letter-spacing:.04em}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.k{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;border-top:4px solid var(--c)}
+.k small{color:var(--mu);font-size:.78rem}.k b{display:block;font-size:2rem;margin:4px 0}.k span{font-size:.8rem;color:var(--mu)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}
+.p{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px}
+.p h3{margin:0 0 10px;font-size:.95rem}
+.row{display:grid;grid-template-columns:104px 1fr;align-items:center;gap:8px;margin:7px 0;font-size:.85rem}
+.bar{height:14px;border-radius:7px;background:var(--bd);position:relative;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:7px}
+.val{font-size:.75rem;color:var(--mu);margin-top:2px}
+.lg{display:flex;gap:14px;flex-wrap:wrap;font-size:.78rem;color:var(--mu);margin-top:8px}
+.lg u{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;text-decoration:none}
+.stack{display:flex;height:26px;border-radius:8px;overflow:hidden}.stack div{height:100%}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{padding:7px 8px;text-align:right;border-bottom:1px solid var(--bd);white-space:nowrap}th:first-child,td:first-child{text-align:left}
+th{color:var(--mu);font-weight:600}
+ul{margin:0;padding-left:18px;font-size:.88rem}li{margin:5px 0}
+footer{color:var(--mu);font-size:.75rem;text-align:center;padding:10px}
+</style>
+</head>
+<body>
+<header>
+<h1>Education Analytics: painel gerencial</h1>
+<p>Contexto: instituição de ensino que deseja analisar matrículas, cursos e desempenho acadêmico para apoiar decisões sobre aprovação, evasão, bolsas e qualidade do ensino. Base: 360 matrículas, 6 cursos, 2 semestres de 2026 (dados fictícios).</p>
+</header>
+<main>
+<h2>Indicadores-chave (KPIs)</h2>
+<div class="kpis">
+<div class="k" style="--c:var(--g)"><small>KPI 1 · Taxa de aprovação</small><b>79,0%</b><span>207 aprovados de 262 concluídos</span></div>
+<div class="k" style="--c:var(--r)"><small>KPI 2 · Taxa de evasão</small><b>9,4%</b><span>34 evadidos de 360 matrículas</span></div>
+<div class="k" style="--c:var(--a)"><small>KPI 3 · Média de notas finais</small><b>6,86</b><span>262 matrículas com nota</span></div>
+<div class="k" style="--c:var(--o)"><small>KPI 4 · Frequência média</small><b>80,9%</b><span>326 matrículas com frequência</span></div>
+<div class="k" style="--c:var(--gr)"><small>KPI 5 · Impacto das bolsas</small><b>15,8%</b><span>R$ 40.780 de R$ 258.000 (mensal)</span></div>
+</div>
+
+<h2>Análises</h2>
+<div class="grid">
+<div class="p"><h3>KPIs 1 e 2 · Aprovação e evasão por curso (%)</h3><div id="c1"></div>
+<div class="lg"><span><u style="background:var(--g)"></u>Aprovação</span><span><u style="background:var(--r)"></u>Evasão</span></div></div>
+<div class="p"><h3>Situação das 360 matrículas</h3><div class="stack" id="st"></div><div class="lg" id="stl"></div>
+<h3 style="margin-top:18px">KPI 5 · Impacto das bolsas por curso (%)</h3><div id="c5"></div></div>
+</div>
+
+<h2>Detalhamento por curso</h2>
+<div class="p tw"><table id="tb"><thead><tr><th>Curso</th><th>Aprovação (KPI 1)</th><th>Evasão (KPI 2)</th><th>Nota média (KPI 3)</th><th>Frequência (KPI 4)</th><th>Bolsas (KPI 5)</th></tr></thead><tbody></tbody></table></div>
+
+<h2>Recomendação estratégica</h2>
+<div class="p"><h3>Programa de retenção focado em frequência e nos cursos de maior evasão</h3><ul>
+<li><b>O que fazer:</b> criar um alerta de frequência (por exemplo, abaixo de 75% em meio de semestre) ligado a contato ativo, monitoria e acompanhamento pedagógico, começando por Administração, Marketing e Logística.</li>
+<li><b>Frequência separa resultados:</b> aprovados têm frequência média de 86,8% e reprovados de 67,7%, quase 19 pontos de diferença. É um sinal que aparece antes do resultado final.</li>
+<li><b>Evasão concentrada:</b> Administração, Marketing e Logística têm 11,7%, contra 6,7% em ADS e Redes, então a ação pode ser direcionada. Administração também tem a menor aprovação (71,7%).</li>
+<li><b>Ganho esperado:</b> levar esses três cursos ao patamar de ADS e Redes evitaria cerca de 3 evasões por curso nesta base, preservando mensalidades.</li>
+<li><b>Como os KPIs apoiam:</b> o KPI 4 (frequência) é o alerta antecipado, o KPI 2 (evasão) mostra onde agir e o KPI 1 (aprovação) mede o efeito no semestre seguinte.</li>
+</ul></div>
+</main>
+<footer>Fonte: banco education_analytics (MySQL) · consultas SQL da Tarefa 2</footer>
+<script>
+var D=[["ADS",60,79.5,6.7,6.66,79.2,13.7],["Redes",60,83.3,6.7,7.07,80.5,19.3],["Administração",60,71.7,11.7,6.75,78.5,14.1],["Marketing",60,77.8,11.7,7.01,82.7,17.5],["Design",60,79.1,8.3,6.78,80.2,13.8],["Logística",60,83.3,11.7,6.88,84.3,16.8]];
+var f=function(n,d){return n.toFixed(d).replace(".",",")};
+function bar(v,c,max){return '<div class="bar"><i style="width:'+(v/max*100)+'%;background:var('+c+')"></i></div><div class="val">'+f(v,1)+'%</div>'}
+var h1="",h5="",tb="";
+D.forEach(function(d){
+h1+='<div class="row"><span>'+d[0]+'</span><div>'+bar(d[2],"--g",100)+bar(d[3],"--r",100)+'</div></div>';
+h5+='<div class="row"><span>'+d[0]+'</span><div>'+bar(d[6],"--gr",25)+'</div></div>';
+tb+='<tr><td>'+d[0]+'</td><td>'+f(d[2],1)+'%</td><td>'+f(d[3],1)+'%</td><td>'+f(d[4],2)+'</td><td>'+f(d[5],1)+'%</td><td>'+f(d[6],1)+'%</td></tr>';
+});
+document.getElementById("c1").innerHTML=h1;document.getElementById("c5").innerHTML=h5;
+document.querySelector("#tb tbody").innerHTML=tb;
+var S=[["Aprovado",207,"--g"],["Cursando",64,"--a"],["Reprovado",55,"--o"],["Evadido",34,"--r"]],a="",l="";
+S.forEach(function(s){a+='<div style="width:'+(s[1]/360*100)+'%;background:var('+s[2]+')"></div>';l+='<span><u style="background:var('+s[2]+')"></u>'+s[0]+': '+s[1]+' ('+f(s[1]/3.6,1)+'%)</span>'});
+document.getElementById("st").innerHTML=a;document.getElementById("stl").innerHTML=l;
+</script>
+</body>
+</html>
